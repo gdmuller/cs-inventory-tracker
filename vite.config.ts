@@ -22,6 +22,7 @@ function steamProxy(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/cs-inventory-tracker/' : '/',
   plugins: [react(), tailwindcss(), steamProxy()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 });
